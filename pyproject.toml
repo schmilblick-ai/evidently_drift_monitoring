@@ -1,0 +1,11 @@
+[project]
+name = "drift-monitoring"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "evidently>=0.7.21",
+    "openml>=0.15.1",
+    "ucimlrepo>=0.0.7",
+]

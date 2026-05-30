@@ -32,8 +32,7 @@ def generate_regression_performance_report(reference_data, current_data) -> Snap
     # Create a report instance for regression with RegressionPreset()
     regression_performance_report:Report = Report(metrics=[RegressionPreset()],)
 
-    #rédaction du wrapper data_def
-
+    #rédaction du wrapper data_def à aller chercher
     data_definition = DataDefinition(regression=[Regression(
         target="target",        # <- nom réel de la colonne target
         prediction="prediction" # <- nom réel de la colonne prediction

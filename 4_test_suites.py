@@ -34,22 +34,23 @@ def split_data_by_month(df, month=6):
     curr_data = df[month_range]
     return ref_data, curr_data
 
-def create_and_run_test_suite(ref_data, curr_data, SAVE_FILE = True) -> Snapshot:
+def create_and_run_test_suite(ref_data, curr_data, SAVE_FILE = True) -> TestSuite :
     """
     Create and run a test suite for dataset summary.
     """
     # Define tests for dataset summary
-    test_suite = TestSuite(tests=[DataQualityTestPreset(),
+    test_suite: TestSuite = TestSuite(tests=[DataQualityTestPreset(),
                                   TestColumnValueMean(column_name='ArrDelay')])
-    # Run the test suite
-    mysnap :Snapshot = test_suite.run(reference_data=ref_data, current_data=curr_data)
+    # Run the test suite function that return nothing as a legacy function
+    test_suite.run(reference_data=ref_data, current_data=curr_data)
     # save the report as HTML
     if SAVE_FILE:
-        mysnap.save_html("data_drift_suite.html")
-    return mysnap
+        test_suite.save_html("data_drift_suite.html")
+
+    return test_suite
 
 
-def add_report_to_workspace(workspace, project_name, project_description, snapshot):
+def add_report_to_workspace(workspace, project_name, project_description, snapshot :Snapshot):
     """
     Adds a report to an existing or new project in a workspace.
     This function will be useful to you
@@ -78,7 +79,7 @@ if __name__ == "__main__":
 # Path to the ZIP file
     zip_path = './data/Delay_data.zip'
 # Define sample size
-    sample_size = 10000
+    sample_size = 100 #00
 # Load data sample from ZIP file
     df = load_data_from_zip(zip_path, sample_size)
 # Split data into reference and current datasets

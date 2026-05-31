@@ -50,7 +50,7 @@ def get_prediction(reference_data, current_data):
     return reference_data, current_data
 
 
-def generate_classification_report(reference_data, current_data) -> Snapshot:
+def generate_classification_snapshot(reference_data, current_data) -> Snapshot:
     """
     Generates a classification report using Evidently.
     """
@@ -112,8 +112,8 @@ if __name__ == "__main__":
     reference_data_with_pred, current_data_with_pred = get_prediction(reference_data, current_data)
 # Generate the classification report
     # TODO : complete
-    classification_report = generate_classification_report(reference_data_with_pred, current_data_with_pred)
+    classification_snapshot = generate_classification_snapshot(reference_data_with_pred, current_data_with_pred)
 # Set workspace
     workspace = Workspace(WORKSPACE_NAME)
 # Add report to workspace
-    add_report_to_workspace(workspace, PROJECT_NAME, PROJECT_DESCRIPTION, classification_report)
+    add_report_to_workspace(workspace, PROJECT_NAME, PROJECT_DESCRIPTION, classification_snapshot)
